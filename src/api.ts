@@ -1,11 +1,9 @@
 const BASE = 'https://api.intra.42.fr';
 const TIMEOUT_MS = 15_000;
 
-// Read from .env, which is ignored by git.
 const UID = process.env.EXPO_PUBLIC_FT_UID;
 const SECRET = process.env.EXPO_PUBLIC_FT_SECRET;
 
-/** An error whose message can be shown to the user. */
 export class ApiError extends Error {}
 
 export type Skill = { name: string; level: number };
@@ -21,11 +19,11 @@ export type User = {
   level: number;
   image: string | null;
   imageFull: string | null;
+  imageHeaders?: Record<string, string>;
   skills: Skill[];
   projects: Project[];
 };
 
-/** The part of the API answer that the app uses. */
 type RawUser = {
   login: string;
   displayname: string | null;
@@ -68,7 +66,6 @@ function failure(status: number): ApiError {
 
 type Token = { value: string; expiresAt: number };
 
-// The promise is cached, so simultaneous calls share one token request.
 let cached: Promise<Token> | null = null;
 
 async function createToken(): Promise<Token> {
@@ -86,11 +83,9 @@ async function createToken(): Promise<Token> {
   });
   if (!response.ok) throw failure(response.status);
   const json: { access_token: string; expires_in: number } = await response.json();
-  // Expire one minute early to avoid using a token that is about to die.
   return { value: json.access_token, expiresAt: Date.now() + (json.expires_in - 60) * 1000 };
 }
 
-/** Returns the cached token and creates a new one only when it has expired. */
 async function getToken(): Promise<string> {
   const current = cached;
   if (current) {
@@ -108,22 +103,21 @@ export async function fetchUser(login: string): Promise<User> {
     request(path, { headers: { Authorization: `Bearer ${await getToken()}` } });
 
   let response = await get();
-  // The token was rejected (expired or revoked): create a new one and retry once.
   if (response.status === 401) {
     cached = null;
     response = await get();
   }
   if (!response.ok) throw failure(response.status);
+  const imageHeaders = { Authorization: `Bearer ${await getToken()}` };
 
   try {
-    return toUser(await response.json());
+    return { ...toUser(await response.json()), imageHeaders };
   } catch {
     throw new ApiError('The server sent an unexpected answer.');
   }
 }
 
 function toUser(raw: RawUser): User {
-  // Prefer the main cursus, otherwise take the most recent one.
   const cursus =
     raw.cursus_users.find((c) => c.cursus.slug === '42cursus') ?? raw.cursus_users.at(-1);
 

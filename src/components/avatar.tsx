@@ -20,11 +20,11 @@ export function Avatar({ user }: { user: User }) {
   return (
     <>
       <Pressable onPress={() => setZoomed(true)} accessibilityLabel="Enlarge profile picture">
-        <Image source={{ uri: user.image }} style={styles.avatar} onError={() => setBroken(true)} />
+        <Image source={{ uri: user.image, headers: user.imageHeaders }} style={styles.avatar} onError={() => setBroken(true)} />
       </Pressable>
       <Modal visible={zoomed} transparent animationType="fade" onRequestClose={() => setZoomed(false)}>
         <Pressable style={styles.backdrop} onPress={() => setZoomed(false)}>
-          <Image source={{ uri: user.imageFull ?? user.image }} style={styles.full} resizeMode="contain" />
+          <Image source={{ uri: user.imageFull ?? user.image, headers: user.imageHeaders }} style={styles.full} resizeMode="contain" />
           <Text style={styles.hint}>Tap to close</Text>
         </Pressable>
       </Modal>

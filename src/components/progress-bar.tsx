@@ -3,7 +3,6 @@ import { Animated, StyleSheet, View } from 'react-native';
 
 import { colors } from '../theme';
 
-/** A bar that fills up from empty to `percent` when it appears. */
 export function ProgressBar({ percent, height = 8 }: { percent: number; height?: number }) {
   const [value] = useState(() => new Animated.Value(0));
 

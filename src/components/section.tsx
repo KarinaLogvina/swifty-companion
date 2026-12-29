@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../theme';
 
-/** A card whose content can be hidden by tapping its title. */
 export function Section({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   const [open, setOpen] = useState(true);
 

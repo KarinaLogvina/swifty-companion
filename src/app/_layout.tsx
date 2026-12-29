@@ -3,9 +3,6 @@ import { StatusBar } from 'expo-status-bar';
 
 import { colors } from '../theme';
 
-// A profile opened from a link still gets a back button to the search screen.
-export const unstable_settings = { anchor: 'index' };
-
 export default function Layout() {
   return (
     <>

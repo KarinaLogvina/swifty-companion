@@ -11,7 +11,6 @@ import { Projects } from '../../components/projects';
 import { Section } from '../../components/section';
 import { colors } from '../../theme';
 
-/** Progress toward the next level (level 4.53 = 53%). */
 const percentOf = (level: number) => Math.round((level % 1) * 100);
 
 export default function Profile() {
@@ -40,7 +39,6 @@ export default function Profile() {
     setRefreshing(false);
   }
 
-  // A failed refresh keeps the profile on screen and shows the error above it.
   if (!user) {
     return (
       <View style={styles.center}>
