@@ -18,8 +18,8 @@ Needs Node 22.13 or newer.
 | `make check` | Check the types |
 | `make` | List all commands |
 
-On a 42 Linux computer, run `make setup-android` once. It downloads several GB into
-`/goinfre`.
+On a school Linux computer, clone the project on a large disk, then run
+`make setup-android` once. It downloads several GB into `../swifty-tools`.
 
 After editing `.env`, restart with `make start`.
 

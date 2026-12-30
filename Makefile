@@ -1,8 +1,9 @@
 OS := $(shell uname -s)
 
-# 42 Linux computers: the home folder is small, so big files go to /goinfre.
-ifeq ($(OS)-$(wildcard /goinfre),Linux-/goinfre)
-B := /goinfre/$(USER)/swifty
+# Linux without Android Studio (school): keep big files next to the project,
+# so clone it on a large disk, not in a small home folder.
+ifeq ($(OS)-$(wildcard $(HOME)/Android/Sdk),Linux-)
+B := $(abspath $(CURDIR)/..)/swifty-tools
 export npm_config_cache := $(B)/npm-cache
 export JAVA_HOME := $(B)/jdk
 export ANDROID_HOME := $(B)/sdk
@@ -30,7 +31,7 @@ help:
 	@echo "make android        run in the Android emulator or a USB phone"
 	@echo "make check          check the TypeScript types"
 	@echo "make clean          remove installed libraries and caches"
-	@echo "make setup-android  42 Linux only: download Java and the Android emulator"
+	@echo "make setup-android  Linux only: download Java and the Android emulator"
 
 install: node_modules env
 
@@ -52,7 +53,7 @@ android: install
 	npx expo start --localhost --android
 
 emulator:
-	@test -x "$(EMULATOR)" || { echo "No emulator. On a 42 Linux computer run: make setup-android"; exit 1; }
+	@test -x "$(EMULATOR)" || { echo "No emulator. On a school Linux computer run: make setup-android"; exit 1; }
 	@avd=$$($(EMULATOR) -list-avds | grep -v INFO | head -1); \
 	test -n "$$avd" || { echo "No virtual device. Create one first."; exit 1; }; \
 	echo "Starting $$avd"; nohup $(EMULATOR) -avd $$avd >/dev/null 2>&1 &
@@ -64,7 +65,7 @@ clean:
 	rm -rf node_modules .expo
 
 setup-android:
-	@test -n "$(B)" || { echo "This target is only for 42 Linux computers."; exit 1; }
+	@test -n "$(B)" || { echo "Only for Linux without Android Studio."; exit 1; }
 	mkdir -p $(B)/jdk $(B)/sdk/cmdline-tools $(ANDROID_AVD_HOME) $(B)/expo
 	test -e $(HOME)/.expo || ln -s $(B)/expo $(HOME)/.expo
 	test -x $(B)/jdk/bin/java || curl -fL "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C $(B)/jdk --strip-components=1
