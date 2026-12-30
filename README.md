@@ -5,14 +5,23 @@ Mobile app (Expo, React Native, TypeScript) that shows a 42 student's profile.
 ## Setup
 1. Create an application at https://profile.intra.42.fr/oauth/applications/new
    (redirect URI: any value, for example `http://localhost`; scope: public).
-2. Copy `.env.example` to `.env` and paste the UID and SECRET.
-3. `nvm use && npm install`
+2. Run `make install`, then paste the UID and SECRET into `.env`.
+
+Needs Node 22.13 or newer.
 
 ## Run
-- `npx expo start`, then press `a` (Android) or `i` (iOS Simulator, needs Xcode).
-- On a real phone: install Expo Go and scan the QR code (same Wi-Fi).
+| Command | What it does |
+|---|---|
+| `make start` | Start the server; scan the QR code with Expo Go on a phone |
+| `make ios` | iOS Simulator (Mac with Xcode) |
+| `make emulator`, then `make android` | Android emulator |
+| `make check` | Check the types |
+| `make` | List all commands |
 
-After editing `.env`, restart with `npx expo start --clear`.
+On a 42 Linux computer, run `make setup-android` once. It downloads several GB into
+`/goinfre`.
+
+After editing `.env`, restart with `make start`.
 
 ## Code
 - `src/api.ts`: OAuth2 token (cached, renewed on expiry) and user request.
